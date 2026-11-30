@@ -142,6 +142,15 @@ muon_range = ems.GetLeptonRangeInMeterFrom(pos, direction, energy, isTau=False)
 print(f"Muon range: {muon_range} m")
 ```
 
+To inject with this Earth model instead of the default one (PREM with a simple ice cap and
+the detector at 1948 m), pass it to the controller before `Execute`:
+
+```python
+controller.SetEarthModelService(ems)
+```
+
+`SetEarthModel(name, tablepath)` remains available for the default settings.
+
 ### Available Earth Model Enums
 
 ```python
