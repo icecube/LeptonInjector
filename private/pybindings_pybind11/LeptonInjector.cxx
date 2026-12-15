@@ -101,6 +101,9 @@ PYBIND11_MODULE(LeptonInjector, m) {
              "cylinder_radius"_a = 1200., "cylinder_height"_a = 1200.)
         .def("Execute", &Controller::Execute)
         .def("SetEarthModel", &Controller::setEarthModel)
+        .def("SetEarthModelService", &Controller::SetEarthModel,
+             "Use this Earth model service, for example one with a different ice cap or detector depth",
+             "earthmodel"_a)
         .def("AddInjector", &Controller::AddInjector)
         .def("NameOutfile", &Controller::NameOutfile)
         .def("NameLicFile", &Controller::NameLicFile)
@@ -420,7 +423,8 @@ PYBIND11_MODULE(LeptonInjector, m) {
              "Print density in density file format");
 
     // EarthModelService class
-    py::class_<EarthModelService>(m, "EarthModelService")
+    // Held by shared_ptr so that a Controller can share it with Python.
+    py::class_<EarthModelService, std::shared_ptr<EarthModelService>>(m, "EarthModelService")
         .def(py::init<>())
         .def(py::init<const std::string&, const std::string&,
                       const std::vector<std::string>&, const std::vector<std::string>&,
